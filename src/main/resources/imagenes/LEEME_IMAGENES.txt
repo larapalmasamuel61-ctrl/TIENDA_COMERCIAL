@@ -1,0 +1,24 @@
+# Directorio para las imágenes de los juguetes.
+# Guarda tus imágenes aquí con los siguientes nombres:
+
+# --- Juguetes de Niños ---
+# - max_steel.jpg
+# - hot_wheels.jpg
+# - lego_starwars.jpg
+# - nerf.jpg
+# - funko_spiderman.jpg
+# - transformers_optimus.jpg
+
+# --- Juguetes de Niñas ---
+# - barbie.jpg
+# - polly_pocket.jpg
+# - my_little_pony.jpg
+# - playdoh_pasteleria.jpg
+# - bebes_llorones.jpg
+# - frozen_elsa.jpg
+
+# --- Juguetes de Bebés ---
+# - fisher_price_gimnasio.jpg
+# - fisher_price_perrito.jpg
+# - torre_aros_bebe.jpg
+# - bloques_bebe.jpg

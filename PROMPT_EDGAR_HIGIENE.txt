@@ -1,0 +1,33 @@
+================================================================================
+PROMPT DE INSTRUCCIONES PARA ANTIGRAVITY - INTEGRANTE: EDGAR (SECCIÓN HIGIENE)
+================================================================================
+
+Hola Antigravity, soy Edgar. Voy a implementar la sección de "Higiene y Cuidado Personal" en el proyecto TIENDA_COMERCIAL.
+
+Por favor, sigue estrictamente las siguientes reglas e instrucciones sin alterar ni romper la arquitectura existente ni la sección de Juguetería de mi compañero SamLP:
+
+1. ARCHIVO 1: `src/main/java/com/tienda/datos/ProductoDAO.java`
+   - Localiza el método `public List<Producto> obtenerHigiene()`.
+   - Agrega al menos 10 a 15 productos de la categoría "Higiene" con sus datos:
+     * id (números únicos a partir de 201, 202, 203...)
+     * nombre (ej. "Shampoo Pantene Restauración", "Pasta Dental Colgate Total 12", "Jabón Dove Humectante", "Desodorante Rexona Clinical", "Enjuague Bocal Listerine", etc.)
+     * descripción detallada
+     * precio (double)
+     * stock (int)
+     * categoria: "Higiene"
+     * subcategoria: Asigna a cada uno una de estas subcategorías ("Jabones", "Cuidado Bucal", "Cuidado Capilar", "Desodorantes").
+     * rutaImagen: Ej. "/imagenes/shampoo_pantene.jpg" (o la imagen correspondiente)
+
+2. ARCHIVO 2: `src/main/java/com/tienda/componentes/PnlHigiene.java`
+   - Revisa el método `initHeader()`.
+   - Agrega los botones de filtro por subcategoría usando `crearBotonFiltro`:
+     * `JButton btnJabones = crearBotonFiltro("Jabones", "Jabones");`
+     * `JButton btnBucal = crearBotonFiltro("Cuidado Bucal", "Cuidado Bucal");`
+     * `JButton btnCapilar = crearBotonFiltro("Cuidado Capilar", "Cuidado Capilar");`
+     * `JButton btnDesodorantes = crearBotonFiltro("Desodorantes", "Desodorantes");`
+   - Agrégalos al panel `pnlFiltros` en el orden deseado.
+
+3. RESTRICCIONES CRÍTICAS:
+   - NO modifiques la clase `PnlJugueteria.java` ni el método `obtenerJuguetes()` de SamLP.
+   - NO cambies las firmas de los métodos ni la lógica de `VentanaPrincipal.java` ni `PnlMenuLateral.java`.
+   - Asegúrate de que el código compile perfectamente sin errores.
