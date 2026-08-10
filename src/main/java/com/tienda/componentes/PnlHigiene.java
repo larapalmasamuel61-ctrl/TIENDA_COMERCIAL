@@ -65,7 +65,16 @@ public class PnlHigiene extends JPanel {
         pnlFiltros.setOpaque(false);
 
         JButton btnTodos = crearBotonFiltro("Todos", "TODOS");
+        JButton btnJabones = crearBotonFiltro("Jabones", "Jabones");
+        JButton btnBucal = crearBotonFiltro("Cuidado Bucal", "Cuidado Bucal");
+        JButton btnCapilar = crearBotonFiltro("Cuidado Capilar", "Cuidado Capilar");
+        JButton btnDesodorantes = crearBotonFiltro("Desodorantes", "Desodorantes");
+
         pnlFiltros.add(btnTodos);
+        pnlFiltros.add(btnJabones);
+        pnlFiltros.add(btnBucal);
+        pnlFiltros.add(btnCapilar);
+        pnlFiltros.add(btnDesodorantes);
 
         pnlTopWrapper.add(pnlFiltros);
         add(pnlTopWrapper, BorderLayout.NORTH);
@@ -135,7 +144,9 @@ public class PnlHigiene extends JPanel {
         btn.setBorderPainted(false);
         btn.setOpaque(false);
         btn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        btn.setPreferredSize(new Dimension(110, 36));
+        
+        int anchoCalculado = Math.max(100, btn.getPreferredSize().width + 24);
+        btn.setPreferredSize(new Dimension(anchoCalculado, 36));
 
         btn.addActionListener(e -> marcarTabActivo(btn, subcatKey));
 

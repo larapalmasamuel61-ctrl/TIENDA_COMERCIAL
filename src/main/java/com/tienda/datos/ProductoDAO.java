@@ -180,11 +180,155 @@ public class ProductoDAO {
         }
 
         /**
-         * Catálogo de productos de la Sección Higiene (Edgar)
+         * Catálogo de productos de la Sección Higiene (Edgar / V2.0)
          */
         public List<Producto> obtenerHigiene() {
                 List<Producto> lista = new ArrayList<>();
-                // Edgar agregará aquí los productos de Higiene usando su prompt
+
+                // --- SUB-CATEGORÍA: JABONES ---
+                lista.add(new Producto(
+                                201,
+                                "Jabón Dove Humectante",
+                                "Barra de jabón neutro con 1/4 de crema humectante para suavidad extrema.",
+                                28.50,
+                                40,
+                                "Higiene",
+                                "Jabones",
+                                "/imagenes/jabon_dove.jpg"));
+
+                lista.add(new Producto(
+                                202,
+                                "Jabón Palmolive Naturals Oliva",
+                                "Jabón líquido para manos con extracto de oliva y glicerina.",
+                                35.00,
+                                30,
+                                "Higiene",
+                                "Jabones",
+                                "/imagenes/jabon_palmolive.jpg"));
+
+                lista.add(new Producto(
+                                203,
+                                "Jabón Zest Aqua Frescura",
+                                "Jabón en barra con aroma marino revitalizante y frescura duradera.",
+                                22.00,
+                                50,
+                                "Higiene",
+                                "Jabones",
+                                "/imagenes/jabon_zest.jpg"));
+
+                lista.add(new Producto(
+                                204,
+                                "Jabón Líquido Dial Antibacterial",
+                                "Jabón de manos con fórmula antibacterial y protección hidratante.",
+                                42.00,
+                                25,
+                                "Higiene",
+                                "Jabones",
+                                "/imagenes/jabon_dial.jpg"));
+
+                // --- SUB-CATEGORÍA: CUIDADO BUCAL ---
+                lista.add(new Producto(
+                                205,
+                                "Pasta Dental Colgate Total 12",
+                                "Crema dental con protección avanzada de 12 horas contra bacterias.",
+                                45.00,
+                                35,
+                                "Higiene",
+                                "Cuidado Bucal",
+                                "/imagenes/pasta_colgate.jpg"));
+
+                lista.add(new Producto(
+                                206,
+                                "Enjuague Bucal Listerine Cool Mint",
+                                "Enjuague bucal antiséptico para aliento fresco y prevención de placa.",
+                                89.00,
+                                20,
+                                "Higiene",
+                                "Cuidado Bucal",
+                                "/imagenes/listerine_coolmint.jpg"));
+
+                lista.add(new Producto(
+                                207,
+                                "Cepillo Dental Oral-B Pro-Salud",
+                                "Cepillo de cerdas cruzadas con limpiador de lengua y mejillas.",
+                                55.00,
+                                30,
+                                "Higiene",
+                                "Cuidado Bucal",
+                                "/imagenes/cepillo_oralb.jpg"));
+
+                lista.add(new Producto(
+                                208,
+                                "Hilo Dental Colgate Total",
+                                "Hilo dental encerado resistente al deshilachado de 50 metros.",
+                                32.00,
+                                40,
+                                "Higiene",
+                                "Cuidado Bucal",
+                                "/imagenes/hilo_colgate.jpg"));
+
+                // --- SUB-CATEGORÍA: CUIDADO CAPILAR ---
+                lista.add(new Producto(
+                                209,
+                                "Shampoo Pantene Restauración",
+                                "Shampoo con fórmula Pro-V que repara el daño extremo desde el primer uso.",
+                                78.00,
+                                25,
+                                "Higiene",
+                                "Cuidado Capilar",
+                                "/imagenes/shampoo_pantene.jpg"));
+
+                lista.add(new Producto(
+                                210,
+                                "Acondicionador Sedal Co-Creations",
+                                "Acondicionador para cabello sedoso, brillante y fácil de desenredar.",
+                                65.00,
+                                20,
+                                "Higiene",
+                                "Cuidado Capilar",
+                                "/imagenes/acondicionador_sedal.jpg"));
+
+                lista.add(new Producto(
+                                211,
+                                "Head & Shoulders Limpieza Renovadora",
+                                "Shampoo control caspa con sensación helada de frescura y limpieza.",
+                                85.00,
+                                22,
+                                "Higiene",
+                                "Cuidado Capilar",
+                                "/imagenes/shampoo_headshoulders.jpg"));
+
+                // --- SUB-CATEGORÍA: DESODORANTES ---
+                lista.add(new Producto(
+                                212,
+                                "Desodorante Rexona Clinical",
+                                "Antitranspirante en crema con 3X más protección contra el sudor.",
+                                69.00,
+                                28,
+                                "Higiene",
+                                "Desodorantes",
+                                "/imagenes/rexona_clinical.jpg"));
+
+                lista.add(new Producto(
+                                213,
+                                "Desodorante Axe Dark Temptation",
+                                "Desodorante en aerosol con fragancia a chocolate y especias.",
+                                58.00,
+                                35,
+                                "Higiene",
+                                "Desodorantes",
+                                "/imagenes/axe_dark_temptation.jpg"));
+
+                lista.add(new Producto(
+                                214,
+                                "Desodorante Nivea Aclarado Natural",
+                                "Roll-on con extractos de perla que aclara la piel de las axilas.",
+                                48.00,
+                                30,
+                                "Higiene",
+                                "Desodorantes",
+                                "/imagenes/nivea_aclarado_natural.jpg"));
+
                 return lista;
         }
 
