@@ -65,7 +65,16 @@ public class PnlModa extends JPanel {
         pnlFiltros.setOpaque(false);
 
         JButton btnTodos = crearBotonFiltro("Todos", "TODOS");
+        JButton btnCaballero = crearBotonFiltro("Caballero", "Ropa Caballero");
+        JButton btnDama = crearBotonFiltro("Dama", "Ropa Dama");
+        JButton btnCalzado = crearBotonFiltro("Calzado", "Calzado");
+        JButton btnAccesorios = crearBotonFiltro("Accesorios", "Accesorios");
+
         pnlFiltros.add(btnTodos);
+        pnlFiltros.add(btnCaballero);
+        pnlFiltros.add(btnDama);
+        pnlFiltros.add(btnCalzado);
+        pnlFiltros.add(btnAccesorios);
 
         pnlTopWrapper.add(pnlFiltros);
         add(pnlTopWrapper, BorderLayout.NORTH);
@@ -135,7 +144,9 @@ public class PnlModa extends JPanel {
         btn.setBorderPainted(false);
         btn.setOpaque(false);
         btn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        btn.setPreferredSize(new Dimension(110, 36));
+
+        int anchoCalculado = Math.max(100, btn.getPreferredSize().width + 24);
+        btn.setPreferredSize(new Dimension(anchoCalculado, 36));
 
         btn.addActionListener(e -> marcarTabActivo(btn, subcatKey));
 

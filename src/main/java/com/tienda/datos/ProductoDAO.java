@@ -333,11 +333,155 @@ public class ProductoDAO {
         }
 
         /**
-         * Catálogo de productos de la Sección Moda (Diego)
+         * Catálogo de productos de la Sección Moda (Diego / V3.0)
          */
         public List<Producto> obtenerModa() {
                 List<Producto> lista = new ArrayList<>();
-                // Diego agregará aquí los productos de Moda usando su prompt
+
+                // --- SUB-CATEGORÍA: ROPA CABALLERO ---
+                lista.add(new Producto(
+                                301,
+                                "Playera Nike Dri-FIT",
+                                "Playera deportiva transpirable para entrenamiento de alta intensidad.",
+                                599.00,
+                                25,
+                                "Moda",
+                                "Ropa Caballero",
+                                "/imagenes/playera_nike_drifit.jpg"));
+
+                lista.add(new Producto(
+                                302,
+                                "Jeans Levi's 501 Original",
+                                "Pantalón de mezclilla de corte recto clásico duradero y cómodo.",
+                                1299.00,
+                                18,
+                                "Moda",
+                                "Ropa Caballero",
+                                "/imagenes/jeans_levis_501.jpg"));
+
+                lista.add(new Producto(
+                                303,
+                                "Camisa Casual Manga Larga",
+                                "Camisa de algodón 100% estilo formal-casual para caballero.",
+                                749.00,
+                                15,
+                                "Moda",
+                                "Ropa Caballero",
+                                "/imagenes/camisa_casual_caballero.jpg"));
+
+                lista.add(new Producto(
+                                304,
+                                "Sudadera Adidas Essentials",
+                                "Sudadera con capucha y felpa suave para clima frío.",
+                                1099.00,
+                                20,
+                                "Moda",
+                                "Ropa Caballero",
+                                "/imagenes/sudadera_adidas.jpg"));
+
+                // --- SUB-CATEGORÍA: ROPA DAMA ---
+                lista.add(new Producto(
+                                305,
+                                "Vestido Casual de Verano",
+                                "Vestido fresco de tela ligera con estampado floral moderno.",
+                                649.00,
+                                22,
+                                "Moda",
+                                "Ropa Dama",
+                                "/imagenes/vestido_verano_dama.jpg"));
+
+                lista.add(new Producto(
+                                306,
+                                "Blusa de Lino Manga Corta",
+                                "Blusa elegante y fresca de lino natural para dama.",
+                                499.00,
+                                30,
+                                "Moda",
+                                "Ropa Dama",
+                                "/imagenes/blusa_lino_dama.jpg"));
+
+                lista.add(new Producto(
+                                307,
+                                "Pantalón Jogger Deportivo",
+                                "Jogger cómodo de tiro alto con cintura elástica e imitación ajuste.",
+                                579.00,
+                                25,
+                                "Moda",
+                                "Ropa Dama",
+                                "/imagenes/jogger_deportivo_dama.jpg"));
+
+                lista.add(new Producto(
+                                308,
+                                "Abrigo Elegante de Lana",
+                                "Chaqueta larga de lana con solapa ancha y botones frontales.",
+                                1899.00,
+                                10,
+                                "Moda",
+                                "Ropa Dama",
+                                "/imagenes/abrigo_lana_dama.jpg"));
+
+                // --- SUB-CATEGORÍA: CALZADO ---
+                lista.add(new Producto(
+                                309,
+                                "Tenis Adidas Superstar",
+                                "Tenis clásicos de piel con punta de concha distintiva.",
+                                1799.00,
+                                16,
+                                "Moda",
+                                "Calzado",
+                                "/imagenes/tenis_adidas_superstar.jpg"));
+
+                lista.add(new Producto(
+                                310,
+                                "Tenis Nike Air Force 1",
+                                "Tenis de diseño urbano con amortiguación Air cómoda.",
+                                2199.00,
+                                12,
+                                "Moda",
+                                "Calzado",
+                                "/imagenes/tenis_nike_airforce1.jpg"));
+
+                lista.add(new Producto(
+                                311,
+                                "Botas de Piel Casual",
+                                "Botines de cuero vacuno con suela antiderrapante.",
+                                1499.00,
+                                14,
+                                "Moda",
+                                "Calzado",
+                                "/imagenes/botas_piel_casual.jpg"));
+
+                // --- SUB-CATEGORÍA: ACCESORIOS ---
+                lista.add(new Producto(
+                                312,
+                                "Chamarra de Mezclilla Unisex",
+                                "Chamarra clásica de mezclilla azul con bolsas frontales.",
+                                999.00,
+                                20,
+                                "Moda",
+                                "Accesorios",
+                                "/imagenes/chamarra_mezclilla.jpg"));
+
+                lista.add(new Producto(
+                                313,
+                                "Gorra New Era NY 9FIFTY",
+                                "Gorra bordada plana ajustable edición oficial New York.",
+                                699.00,
+                                35,
+                                "Moda",
+                                "Accesorios",
+                                "/imagenes/gorra_newera_ny.jpg"));
+
+                lista.add(new Producto(
+                                314,
+                                "Lentes de Sol Ray-Ban Aviator",
+                                "Gafas de sol con armazón metálico dorado y micas con filtro UV.",
+                                2499.00,
+                                8,
+                                "Moda",
+                                "Accesorios",
+                                "/imagenes/lentes_rayban_aviator.jpg"));
+
                 return lista;
         }
 
