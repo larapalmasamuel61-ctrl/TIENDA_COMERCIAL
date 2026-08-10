@@ -32,6 +32,7 @@ public class PnlMenuLateral extends JPanel {
     private JButton btnHigiene;
     private JButton btnModa;
     private JButton btnBelleza;
+    private JButton btnTecnologia;
     private JButton btnCarrito;
     private JButton btnSesion;
 
@@ -142,6 +143,7 @@ public class PnlMenuLateral extends JPanel {
         btnHigiene = crearBotonMenu("Higiene");
         btnModa = crearBotonMenu("Moda");
         btnBelleza = crearBotonMenu("Belleza");
+        btnTecnologia = crearBotonMenu("Tecnología");
 
         pnlNav.add(btnJugueteria);
         pnlNav.add(Box.createRigidArea(new Dimension(0, 8)));
@@ -150,6 +152,8 @@ public class PnlMenuLateral extends JPanel {
         pnlNav.add(btnModa);
         pnlNav.add(Box.createRigidArea(new Dimension(0, 8)));
         pnlNav.add(btnBelleza);
+        pnlNav.add(Box.createRigidArea(new Dimension(0, 8)));
+        pnlNav.add(btnTecnologia);
 
         add(pnlNav, BorderLayout.CENTER);
     }
@@ -292,6 +296,10 @@ public class PnlMenuLateral extends JPanel {
 
     public JButton getBtnBelleza() {
         return btnBelleza;
+    }
+
+    public JButton getBtnTecnologia() {
+        return btnTecnologia;
     }
 
     public JButton getBtnCarrito() {

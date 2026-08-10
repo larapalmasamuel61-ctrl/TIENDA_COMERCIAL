@@ -27,6 +27,7 @@ public class VentanaPrincipal extends JFrame {
     private PnlHigiene pnlHigiene;
     private PnlModa pnlModa;
     private PnlBelleza pnlBelleza;
+    private com.tienda.componentes.PnlTecnologia pnlTecnologia;
     private com.tienda.componentes.PnlBusqueda pnlBusqueda;
 
     private JPanel pnlContenidoCentro;
@@ -39,7 +40,7 @@ public class VentanaPrincipal extends JFrame {
     private Map<Integer, ElementoCarrito> carrito;
 
     public VentanaPrincipal() {
-        super("Tienda Comercial - Sistema de Ventas V5.0");
+        super("Tienda Comercial - Sistema de Ventas V6.0");
 
         this.usuarioLogueado = null; // Modo invitado por defecto
         this.carrito = new HashMap<>();
@@ -68,6 +69,7 @@ public class VentanaPrincipal extends JFrame {
         pnlHigiene = new PnlHigiene(this::agregarProductoAlCarrito);
         pnlModa = new PnlModa(this::agregarProductoAlCarrito);
         pnlBelleza = new PnlBelleza(this::agregarProductoAlCarrito);
+        pnlTecnologia = new com.tienda.componentes.PnlTecnologia(this::agregarProductoAlCarrito);
         pnlBusqueda = new com.tienda.componentes.PnlBusqueda(this::agregarProductoAlCarrito);
 
         pnlContenidoCentro.add(pnlInicio, "INICIO");
@@ -75,6 +77,7 @@ public class VentanaPrincipal extends JFrame {
         pnlContenidoCentro.add(pnlHigiene, "HIGIENE");
         pnlContenidoCentro.add(pnlModa, "MODA");
         pnlContenidoCentro.add(pnlBelleza, "BELLEZA");
+        pnlContenidoCentro.add(pnlTecnologia, "TECNOLOGIA");
         pnlContenidoCentro.add(pnlBusqueda, "BUSQUEDA");
 
         add(pnlContenidoCentro, BorderLayout.CENTER);
@@ -123,6 +126,12 @@ public class VentanaPrincipal extends JFrame {
         pnlMenuLateral.getBtnBelleza().addActionListener(e -> {
             cardLayout.show(pnlContenidoCentro, "BELLEZA");
             pnlMenuLateral.marcarBotonActivo(pnlMenuLateral.getBtnBelleza());
+        });
+
+        // Navegación Tecnología
+        pnlMenuLateral.getBtnTecnologia().addActionListener(e -> {
+            cardLayout.show(pnlContenidoCentro, "TECNOLOGIA");
+            pnlMenuLateral.marcarBotonActivo(pnlMenuLateral.getBtnTecnologia());
         });
 
         // Evento Botón Sesión (Menu Lateral en la parte inferior)

@@ -639,7 +639,160 @@ public class ProductoDAO {
         }
 
         /**
-         * Obtiene la lista completa consolidada de todas las categorías (V5.0).
+         * Catálogo de productos de la Sección Tecnología y Electrónica (V6.0)
+         */
+        public List<Producto> obtenerTecnologia() {
+                List<Producto> lista = new ArrayList<>();
+
+                // --- SUB-CATEGORÍA: LAPTOPS ---
+                lista.add(new Producto(
+                                501,
+                                "Laptop Gamer ASUS ROG Strix G16",
+                                "Intel Core i9 13980HX, RTX 4070, 16GB RAM, 1TB SSD, Pantalla 165Hz.",
+                                34999.00,
+                                8,
+                                "Tecnología",
+                                "Laptops",
+                                "/imagenes/laptop_asus_rog.jpg"));
+
+                lista.add(new Producto(
+                                502,
+                                "MacBook Air M2 Apple 13.6\"",
+                                "Chip M2 de Apple, 8GB RAM Unificada, 256GB SSD, pantalla Liquid Retina.",
+                                22999.00,
+                                12,
+                                "Tecnología",
+                                "Laptops",
+                                "/imagenes/macbook_air_m2.jpg"));
+
+                lista.add(new Producto(
+                                503,
+                                "Laptop HP Pavilion 15",
+                                "AMD Ryzen 7 7730U, 16GB RAM, 512GB SSD, Windows 11 Home.",
+                                14499.00,
+                                15,
+                                "Tecnología",
+                                "Laptops",
+                                "/imagenes/laptop_hp_pavilion.jpg"));
+
+                // --- SUB-CATEGORÍA: CELULARES ---
+                lista.add(new Producto(
+                                504,
+                                "iPhone 15 Pro Max 256GB",
+                                "Titanio con chip A17 Pro, cámara principal de 48MP, USB-C.",
+                                28999.00,
+                                10,
+                                "Tecnología",
+                                "Celulares",
+                                "/imagenes/iphone_15_pro_max.jpg"));
+
+                lista.add(new Producto(
+                                505,
+                                "Samsung Galaxy S24 Ultra",
+                                "256GB, S-Pen integrado, cámara 200MP con Galaxy AI y Snapdragon 8 Gen 3.",
+                                26999.00,
+                                9,
+                                "Tecnología",
+                                "Celulares",
+                                "/imagenes/samsung_galaxy_s24.jpg"));
+
+                lista.add(new Producto(
+                                506,
+                                "Xiaomi Redmi Note 13 Pro 5G",
+                                "256GB, 8GB RAM, cámara de 200MP con OIS, carga rápida 67W.",
+                                6899.00,
+                                20,
+                                "Tecnología",
+                                "Celulares",
+                                "/imagenes/xiaomi_redmi_note13.jpg"));
+
+                // --- SUB-CATEGORÍA: AUDIO ---
+                lista.add(new Producto(
+                                507,
+                                "Audífonos Sony WH-1000XM5",
+                                "Cancelación de ruido líder en la industria, 30h de batería, sonido Hi-Res.",
+                                6999.00,
+                                14,
+                                "Tecnología",
+                                "Audio",
+                                "/imagenes/audifonos_sony_xm5.jpg"));
+
+                lista.add(new Producto(
+                                508,
+                                "Apple AirPods Pro 2da Gen",
+                                "Cancelación activa de ruido, Audio Espacial personalizado y estuche MagSafe USB-C.",
+                                4999.00,
+                                18,
+                                "Tecnología",
+                                "Audio",
+                                "/imagenes/airpods_pro_2.jpg"));
+
+                lista.add(new Producto(
+                                509,
+                                "Bocina Bluetooth JBL Charge 5",
+                                "Sonido Pro potente, resistencia al agua y polvo IP67, 20 horas de reproducción.",
+                                3299.00,
+                                22,
+                                "Tecnología",
+                                "Audio",
+                                "/imagenes/bocina_jbl_charge5.jpg"));
+
+                // --- SUB-CATEGORÍA: CONSOLAS ---
+                lista.add(new Producto(
+                                510,
+                                "Consola PlayStation 5 Slim 1TB",
+                                "Edición estándar con lector de discos Blu-Ray 4K y control DualSense.",
+                                10499.00,
+                                11,
+                                "Tecnología",
+                                "Consolas",
+                                "/imagenes/playstation_5_slim.jpg"));
+
+                lista.add(new Producto(
+                                511,
+                                "Nintendo Switch OLED Edition",
+                                "Pantalla OLED de 7 pulgadas, 64GB de almacenamiento y soporte ajustable.",
+                                6499.00,
+                                15,
+                                "Tecnología",
+                                "Consolas",
+                                "/imagenes/nintendo_switch_oled.jpg"));
+
+                lista.add(new Producto(
+                                512,
+                                "Control Inalámbrico Xbox Series X/S",
+                                "Control ergonomico con agarre texturizado y conexión Bluetooth en color Robot White.",
+                                1299.00,
+                                25,
+                                "Tecnología",
+                                "Consolas",
+                                "/imagenes/control_xbox_series.jpg"));
+
+                lista.add(new Producto(
+                                513,
+                                "Monitor Gamer LG UltraGear 27\"",
+                                "Pantalla IPS Full HD, 144Hz, 1ms MBR, compatible con AMD FreeSync Premium.",
+                                4599.00,
+                                13,
+                                "Tecnología",
+                                "Consolas",
+                                "/imagenes/monitor_lg_ultragear.jpg"));
+
+                lista.add(new Producto(
+                                514,
+                                "Tablet Apple iPad Air M1 64GB",
+                                "Pantalla Liquid Retina de 10.9\", chip M1 de Apple y compatibilidad con Apple Pencil 2.",
+                                12499.00,
+                                10,
+                                "Tecnología",
+                                "Consolas",
+                                "/imagenes/ipad_air_m1.jpg"));
+
+                return lista;
+        }
+
+        /**
+         * Obtiene la lista completa consolidada de todas las categorías (V6.0).
          */
         public List<Producto> obtenerTodosLosProductos() {
                 List<Producto> todos = new ArrayList<>();
@@ -647,6 +800,7 @@ public class ProductoDAO {
                 todos.addAll(obtenerHigiene());
                 todos.addAll(obtenerModa());
                 todos.addAll(obtenerBelleza());
+                todos.addAll(obtenerTecnologia());
                 return todos;
         }
 
