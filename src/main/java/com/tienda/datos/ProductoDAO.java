@@ -486,11 +486,155 @@ public class ProductoDAO {
         }
 
         /**
-         * Catálogo de productos de la Sección Belleza (Mariel)
+         * Catálogo de productos de la Sección Belleza (Mariel / V4.0)
          */
         public List<Producto> obtenerBelleza() {
                 List<Producto> lista = new ArrayList<>();
-                // Mariel agregará aquí los productos de Belleza usando su prompt
+
+                // --- SUB-CATEGORÍA: MAQUILLAJE ---
+                lista.add(new Producto(
+                                401,
+                                "Labial Mate Maybelline SuperStay",
+                                "Tinta de labios líquida mate de larga duración 16 horas sin transferir.",
+                                219.00,
+                                30,
+                                "Belleza",
+                                "Maquillaje",
+                                "/imagenes/labial_maybelline.jpg"));
+
+                lista.add(new Producto(
+                                402,
+                                "Base L'Oréal True Match",
+                                "Base de maquillaje líquida adaptable al tono exacto de piel con ácido hialurónico.",
+                                329.00,
+                                20,
+                                "Belleza",
+                                "Maquillaje",
+                                "/imagenes/base_loreal_truematch.jpg"));
+
+                lista.add(new Producto(
+                                403,
+                                "Paleta Sombras Urban Decay Naked",
+                                "Paleta de 12 tonos neutros altamente pigmentados de acabado mate y satinado.",
+                                1150.00,
+                                12,
+                                "Belleza",
+                                "Maquillaje",
+                                "/imagenes/paleta_urban_decay.jpg"));
+
+                lista.add(new Producto(
+                                404,
+                                "Máscara Pestañas Lash Sensational",
+                                "Rímel con cepillo en abanico para pestañas definidas con volumen desplegado.",
+                                189.00,
+                                35,
+                                "Belleza",
+                                "Maquillaje",
+                                "/imagenes/mascara_lash_sensational.jpg"));
+
+                // --- SUB-CATEGORÍA: PERFUMES ---
+                lista.add(new Producto(
+                                405,
+                                "Perfume Carolina Herrera Good Girl",
+                                "Eau de Parfum de 80ml con fragancia sensual de jazmín y cacao.",
+                                2899.00,
+                                8,
+                                "Belleza",
+                                "Perfumes",
+                                "/imagenes/perfume_good_girl.jpg"));
+
+                lista.add(new Producto(
+                                406,
+                                "Perfume Dior Sauvage Eau de Parfum",
+                                "Fragancia masculina de 100ml con notas amaderadas y bergamota de Calabria.",
+                                3299.00,
+                                10,
+                                "Belleza",
+                                "Perfumes",
+                                "/imagenes/perfume_dior_sauvage.jpg"));
+
+                lista.add(new Producto(
+                                407,
+                                "Perfume Chanel No. 5 Parfum",
+                                "Fragancia icónica clásica floral aldehídica de 50ml.",
+                                3750.00,
+                                5,
+                                "Belleza",
+                                "Perfumes",
+                                "/imagenes/perfume_chanel_no5.jpg"));
+
+                // --- SUB-CATEGORÍA: CUIDADO FACIAL ---
+                lista.add(new Producto(
+                                408,
+                                "Sérum Facial Ácido Hialurónico",
+                                "Sérum concentrado rellenador de líneas de expresión e hidratación profunda.",
+                                349.00,
+                                25,
+                                "Belleza",
+                                "Cuidado Facial",
+                                "/imagenes/serum_acido_hialuronico.jpg"));
+
+                lista.add(new Producto(
+                                409,
+                                "Crema Hidratante CeraVe Facial",
+                                "Loción hidratante facial diaria con 3 ceramidas esenciales y niacinamida.",
+                                289.00,
+                                30,
+                                "Belleza",
+                                "Cuidado Facial",
+                                "/imagenes/crema_cerave_facial.jpg"));
+
+                lista.add(new Producto(
+                                410,
+                                "Agua Micelar Bioderma Sensibio",
+                                "Solución micelar desmaquillante limpiadora e hidratante para piel sensible.",
+                                399.00,
+                                22,
+                                "Belleza",
+                                "Cuidado Facial",
+                                "/imagenes/agua_micelar_bioderma.jpg"));
+
+                // --- SUB-CATEGORÍA: TRATAMIENTOS ---
+                lista.add(new Producto(
+                                411,
+                                "Mascarilla Olaplex No. 3 Perfector",
+                                "Tratamiento capilar reparador de enlaces para cabello dañado.",
+                                720.00,
+                                18,
+                                "Belleza",
+                                "Tratamientos",
+                                "/imagenes/olaplex_no3.jpg"));
+
+                lista.add(new Producto(
+                                412,
+                                "Gel Exfoliante Neutrogena Hydro Boost",
+                                "Exfoliante facial suave que remueve impurezas aumentando la hidratación.",
+                                199.00,
+                                28,
+                                "Belleza",
+                                "Tratamientos",
+                                "/imagenes/neutrogena_hydroboost.jpg"));
+
+                lista.add(new Producto(
+                                413,
+                                "Protector Solar Eucerin Oil Control",
+                                "Gel-crema facial toque seco SPF 50+ de efecto matificante anti-brillo.",
+                                489.00,
+                                24,
+                                "Belleza",
+                                "Tratamientos",
+                                "/imagenes/eucerin_oil_control.jpg"));
+
+                lista.add(new Producto(
+                                414,
+                                "Exfoliante Corporal Tree Hut Shea",
+                                "Exfoliante de azúcar de karité con manteca natural y aromas frutales.",
+                                279.00,
+                                20,
+                                "Belleza",
+                                "Tratamientos",
+                                "/imagenes/tree_hut_exfoliante.jpg"));
+
                 return lista;
         }
 }
