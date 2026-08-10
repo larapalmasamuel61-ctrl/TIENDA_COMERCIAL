@@ -27,6 +27,7 @@ public class VentanaPrincipal extends JFrame {
     private PnlHigiene pnlHigiene;
     private PnlModa pnlModa;
     private PnlBelleza pnlBelleza;
+    private com.tienda.componentes.PnlBusqueda pnlBusqueda;
 
     private JPanel pnlContenidoCentro;
     private CardLayout cardLayout;
@@ -38,7 +39,7 @@ public class VentanaPrincipal extends JFrame {
     private Map<Integer, ElementoCarrito> carrito;
 
     public VentanaPrincipal() {
-        super("Tienda Comercial - Sistema de Ventas V3.0");
+        super("Tienda Comercial - Sistema de Ventas V5.0");
 
         this.usuarioLogueado = null; // Modo invitado por defecto
         this.carrito = new HashMap<>();
@@ -62,17 +63,19 @@ public class VentanaPrincipal extends JFrame {
         cardLayout = new CardLayout();
         pnlContenidoCentro = new JPanel(cardLayout);
 
-        pnlInicio = new PnlInicio();
+        pnlInicio = new PnlInicio(this::agregarProductoAlCarrito);
         pnlJugueteria = new PnlJugueteria(this::agregarProductoAlCarrito);
         pnlHigiene = new PnlHigiene(this::agregarProductoAlCarrito);
         pnlModa = new PnlModa(this::agregarProductoAlCarrito);
         pnlBelleza = new PnlBelleza(this::agregarProductoAlCarrito);
+        pnlBusqueda = new com.tienda.componentes.PnlBusqueda(this::agregarProductoAlCarrito);
 
         pnlContenidoCentro.add(pnlInicio, "INICIO");
         pnlContenidoCentro.add(pnlJugueteria, "JUGUETERIA");
         pnlContenidoCentro.add(pnlHigiene, "HIGIENE");
         pnlContenidoCentro.add(pnlModa, "MODA");
         pnlContenidoCentro.add(pnlBelleza, "BELLEZA");
+        pnlContenidoCentro.add(pnlBusqueda, "BUSQUEDA");
 
         add(pnlContenidoCentro, BorderLayout.CENTER);
 
@@ -82,6 +85,16 @@ public class VentanaPrincipal extends JFrame {
     }
 
     private void initEventosNavegacion() {
+        // Evento de Búsqueda Global en Tiempo Real
+        pnlMenuLateral.getTxtBuscador().getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            @Override
+            public void insertUpdate(javax.swing.event.DocumentEvent e) { procesarBusqueda(); }
+            @Override
+            public void removeUpdate(javax.swing.event.DocumentEvent e) { procesarBusqueda(); }
+            @Override
+            public void changedUpdate(javax.swing.event.DocumentEvent e) { procesarBusqueda(); }
+        });
+
         // Navegación Inicio
         pnlMenuLateral.getBtnInicio().addActionListener(e -> {
             cardLayout.show(pnlContenidoCentro, "INICIO");
@@ -123,6 +136,18 @@ public class VentanaPrincipal extends JFrame {
 
         // Abrir Modal de Carrito
         pnlMenuLateral.getBtnCarrito().addActionListener(e -> abrirModalCarrito());
+    }
+
+    private void procesarBusqueda() {
+        String query = pnlMenuLateral.getTextoBusqueda();
+        if (!query.isEmpty()) {
+            pnlBusqueda.buscar(query);
+            cardLayout.show(pnlContenidoCentro, "BUSQUEDA");
+            pnlMenuLateral.marcarBotonActivo(null);
+        } else {
+            cardLayout.show(pnlContenidoCentro, "INICIO");
+            pnlMenuLateral.marcarBotonActivo(pnlMenuLateral.getBtnInicio());
+        }
     }
 
     public void agregarProductoAlCarrito(Producto producto) {

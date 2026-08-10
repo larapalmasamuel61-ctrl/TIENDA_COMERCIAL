@@ -27,6 +27,7 @@ public class PnlMenuLateral extends JPanel {
 
     // Botones de Navegación
     private JButton btnInicio;
+    private JTextField txtBuscador;
     private JButton btnJugueteria;
     private JButton btnHigiene;
     private JButton btnModa;
@@ -84,7 +85,40 @@ public class PnlMenuLateral extends JPanel {
         btnInicio = crearBotonMenu("Inicio");
         pnlNav.add(btnInicio);
 
-        // Línea Divisora entre Inicio y las Secciones
+        pnlNav.add(Box.createRigidArea(new Dimension(0, 10)));
+
+        // Buscador Global en Panel Izquierdo
+        txtBuscador = new JTextField("🔍 Buscar...");
+        txtBuscador.setFont(new Font("Segoe UI", Font.ITALIC, 12));
+        txtBuscador.setForeground(COLOR_TEXTO_MUTED);
+        txtBuscador.setMaximumSize(new Dimension(Integer.MAX_VALUE, 34));
+        txtBuscador.setAlignmentX(Component.CENTER_ALIGNMENT);
+        txtBuscador.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(COLOR_BORDE, 1, true),
+                BorderFactory.createEmptyBorder(4, 8, 4, 8)
+        ));
+
+        txtBuscador.addFocusListener(new java.awt.event.FocusAdapter() {
+            @Override
+            public void focusGained(java.awt.event.FocusEvent e) {
+                if (txtBuscador.getText().equals("🔍 Buscar...")) {
+                    txtBuscador.setText("");
+                    txtBuscador.setForeground(COLOR_TEXTO);
+                    txtBuscador.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+                }
+            }
+            @Override
+            public void focusLost(java.awt.event.FocusEvent e) {
+                if (txtBuscador.getText().trim().isEmpty()) {
+                    txtBuscador.setText("🔍 Buscar...");
+                    txtBuscador.setForeground(COLOR_TEXTO_MUTED);
+                    txtBuscador.setFont(new Font("Segoe UI", Font.ITALIC, 12));
+                }
+            }
+        });
+        pnlNav.add(txtBuscador);
+
+        // Línea Divisora entre Buscador y las Secciones
         pnlNav.add(Box.createRigidArea(new Dimension(0, 12)));
 
         JSeparator sepSecciones = new JSeparator();
@@ -231,6 +265,17 @@ public class PnlMenuLateral extends JPanel {
     // --- GETTERS ---
     public JButton getBtnInicio() {
         return btnInicio;
+    }
+
+    public JTextField getTxtBuscador() {
+        return txtBuscador;
+    }
+
+    public String getTextoBusqueda() {
+        if (txtBuscador == null) return "";
+        String t = txtBuscador.getText();
+        if ("🔍 Buscar...".equals(t)) return "";
+        return t.trim();
     }
 
     public JButton getBtnJugueteria() {

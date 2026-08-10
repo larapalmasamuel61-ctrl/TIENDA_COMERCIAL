@@ -637,5 +637,115 @@ public class ProductoDAO {
 
                 return lista;
         }
+
+        /**
+         * Obtiene la lista completa consolidada de todas las categorías (V5.0).
+         */
+        public List<Producto> obtenerTodosLosProductos() {
+                List<Producto> todos = new ArrayList<>();
+                todos.addAll(obtenerJuguetes());
+                todos.addAll(obtenerHigiene());
+                todos.addAll(obtenerModa());
+                todos.addAll(obtenerBelleza());
+                return todos;
+        }
+
+        /**
+         * Genera ofertas exclusivas de 24h con descuentos aleatorios (10% a 35%) 
+         * seleccionando 10 productos del catálogo global basándose en la fecha del día.
+         */
+        public List<Producto> obtenerOfertasDiarias() {
+                List<Producto> todos = obtenerTodosLosProductos();
+                List<Producto> ofertas = new ArrayList<>();
+                if (todos.isEmpty()) {
+                        return ofertas;
+                }
+
+                // Semilla basada en la fecha actual (cambia automáticamente cada 24h)
+                long semillaDia = java.time.LocalDate.now().toEpochDay();
+                java.util.Random rand = new java.util.Random(semillaDia);
+
+                java.util.Collections.shuffle(todos, rand);
+                int cantidadOfertas = Math.min(10, todos.size());
+
+                for (int i = 0; i < cantidadOfertas; i++) {
+                        Producto original = todos.get(i);
+                        // Descuento del 15% al 35%
+                        int pctDescuento = 15 + rand.nextInt(21);
+                        double precioConDescuento = Math.round(original.getPrecio() * (1.0 - pctDescuento / 100.0) * 100.0) / 100.0;
+
+                        Producto enOferta = new Producto(
+                                        original.getId(),
+                                        original.getNombre() + " (" + pctDescuento + "% OFF)",
+                                        "🔥 ¡OFERTA DE 24H! Antes $" + String.format("%.2f", original.getPrecio()) + ". " + original.getDescripcion(),
+                                        precioConDescuento,
+                                        original.getStock(),
+                                        original.getCategoria(),
+                                        original.getSubcategoria(),
+                                        original.getRutaImagen());
+                        ofertas.add(enOferta);
+                }
+
+                return ofertas;
+        }
+
+        /**
+         * Obtiene los productos más vendidos / populares del catálogo.
+         */
+        public List<Producto> obtenerMasVendidos() {
+                List<Producto> todos = obtenerTodosLosProductos();
+                List<Producto> masVendidos = new ArrayList<>();
+                // Selecciona una muestra representativa destacada
+                int[] idsDestacados = {101, 102, 103, 201, 205, 209, 301, 309, 401, 405};
+                for (int id : idsDestacados) {
+                        for (Producto p : todos) {
+                                if (p.getId() == id) {
+                                        masVendidos.add(p);
+                                        break;
+                                }
+                        }
+                }
+                return masVendidos;
+        }
+
+        /**
+         * Obtiene las novedades recién llegadas al catálogo.
+         */
+        public List<Producto> obtenerNovedades() {
+                List<Producto> todos = obtenerTodosLosProductos();
+                List<Producto> novedades = new ArrayList<>();
+                // Selecciona los últimos agregados de cada categoría
+                int[] idsNovedades = {113, 114, 115, 212, 213, 214, 312, 313, 314, 412, 413, 414};
+                for (int id : idsNovedades) {
+                        for (Producto p : todos) {
+                                if (p.getId() == id) {
+                                        novedades.add(p);
+                                        break;
+                                }
+                        }
+                }
+                return novedades;
+        }
+
+        /**
+         * Busca productos en todo el catálogo que coincidan con la consulta ingresada.
+         */
+        public List<Producto> buscarProductos(String query) {
+                List<Producto> resultados = new ArrayList<>();
+                if (query == null || query.trim().isEmpty()) {
+                        return resultados;
+                }
+
+                String q = query.trim().toLowerCase();
+                for (Producto p : obtenerTodosLosProductos()) {
+                        if (p.getNombre().toLowerCase().contains(q)
+                                        || p.getDescripcion().toLowerCase().contains(q)
+                                        || p.getCategoria().toLowerCase().contains(q)
+                                        || p.getSubcategoria().toLowerCase().contains(q)) {
+                                resultados.add(p);
+                        }
+                }
+                return resultados;
+        }
 }
 
